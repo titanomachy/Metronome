@@ -1,10 +1,5 @@
 # Metronome
 
-> [!WARNING]
-> **Beta Notice:** Metronome is a pre-1.0 package under active development.
-> While it is fully functional today, future releases may introduce breaking changes,
-> and the public API offers no backward compatibility guarantees.
-
 [![CI](https://github.com/titanomachy/Metronome/actions/workflows/ci.yml/badge.svg)](https://github.com/titanomachy/Metronome/actions/workflows/ci.yml)
 [![Coverage](https://titanomachy.github.io/Metronome/coverage.svg)](https://github.com/titanomachy/Metronome/actions)
 
@@ -50,11 +45,11 @@ custom-schedule callback, keeping timer parsing and IANA timezone data optional.
 
 ### Occurrences, Deadlines, and Launches
 
-| Time | Meaning | API |
-| --- | --- | --- |
-| Nominal occurrence | Schedule time before jitter; interval cadence advances from this time even when throttled. | The `prev` argument to `fireTime` takes the previous nominal occurrence. |
-| Effective deadline | Nominal occurrence plus any interval jitter; waiting uses this deadline. | `fireTime` computes a candidate; `nextRun` reports the runtime's pending deadline. |
-| Actual launch timestamp | Wall-clock time recorded after invoking the job; system load and job code can delay it. | `lastRun` records this time, independently of job completion. |
+| Time                    | Meaning                                                                                    | API                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| Nominal occurrence      | Schedule time before jitter; interval cadence advances from this time even when throttled. | The `prev` argument to `fireTime` takes the previous nominal occurrence.           |
+| Effective deadline      | Nominal occurrence plus any interval jitter; waiting uses this deadline.                   | `fireTime` computes a candidate; `nextRun` reports the runtime's pending deadline. |
+| Actual launch timestamp | Wall-clock time recorded after invoking the job; system load and job code can delay it.    | `lastRun` records this time, independently of job completion.                      |
 
 For a ten-second interval, a nominal occurrence at `12:00:00` with `200 ms`
 jitter gives a `12:00:00.200` deadline. The next nominal occurrence remains
@@ -105,6 +100,7 @@ nimble install metronome
 ```
 
 If a feature is not yet in a release, you can try the active development branch.
+
 ```bash
 nimble install metronome@#development
 ```
@@ -169,12 +165,12 @@ starting point. The `metronome` and `scheduler` macros turn each `every`,
 `Scheduler`. The direct constructors expose those same runtime objects; they
 do not use a different scheduling engine.
 
-| DSL declaration | Direct construction |
-| --- | --- |
-| `every(...)` | `initBeater(initTimeInterval(...), ...)` |
-| `cron(...)` | `initBeater(newCron(...), ...)` |
-| `timer(...)` | `initTimerBeater(newTimer(...), ...)` |
-| `at(...)` | `initBeater(dateTime, ...)` |
+| DSL declaration | Direct construction                      |
+| --------------- | ---------------------------------------- |
+| `every(...)`    | `initBeater(initTimeInterval(...), ...)` |
+| `cron(...)`     | `initBeater(newCron(...), ...)`          |
+| `timer(...)`    | `initTimerBeater(newTimer(...), ...)`    |
+| `at(...)`       | `initBeater(dateTime, ...)`              |
 
 For example, this DSL application creates an async interval job and starts a
 blocking scheduler:
@@ -246,26 +242,26 @@ metronome:
 The `cron` macro accepts six string fields. Omitted fields default to `"*"`.
 Cron scheduling has one-minute resolution.
 
-| Field | Values | Names |
-| --- | --- | --- |
-| `minute` | `0-59` | — |
-| `hour` | `0-23` | — |
-| `day_of_month` | `1-31` | — |
-| `month` | `1-12` | `jan` through `dec` |
-| `day_of_week` | `1-7` | `mon` through `sun` |
-| `year` | `1970-9999` | — |
+| Field          | Values      | Names               |
+| -------------- | ----------- | ------------------- |
+| `minute`       | `0-59`      | —                   |
+| `hour`         | `0-23`      | —                   |
+| `day_of_month` | `1-31`      | —                   |
+| `month`        | `1-12`      | `jan` through `dec` |
+| `day_of_week`  | `1-7`       | `mon` through `sun` |
+| `year`         | `1970-9999` | —                   |
 
 Field text is case-insensitive. These forms can be combined in a field:
 
-| Syntax | Meaning | Example |
-| --- | --- | --- |
-| `*` | every allowed value | `hour="*"` |
-| `a,b` | a list of values | `minute="0,30"` |
-| `a-b` | an inclusive range | `day_of_week="mon-fri"` |
-| `*/n`, `a/n`, `a-b/n` | steps through all values, from a value, or through a range | `minute="*/5"` |
-| `L` or `last` | last day of the month; `day_of_month` only | `day_of_month="L"` |
-| `dL` | last weekday `d` of the month; `day_of_week` only | `day_of_week="friL"` |
-| `d#n` | nth weekday `d` of the month; `day_of_week` only | `day_of_week="mon#3"` |
+| Syntax                | Meaning                                                    | Example                 |
+| --------------------- | ---------------------------------------------------------- | ----------------------- |
+| `*`                   | every allowed value                                        | `hour="*"`              |
+| `a,b`                 | a list of values                                           | `minute="0,30"`         |
+| `a-b`                 | an inclusive range                                         | `day_of_week="mon-fri"` |
+| `*/n`, `a/n`, `a-b/n` | steps through all values, from a value, or through a range | `minute="*/5"`          |
+| `L` or `last`         | last day of the month; `day_of_month` only                 | `day_of_month="L"`      |
+| `dL`                  | last weekday `d` of the month; `day_of_week` only          | `day_of_week="friL"`    |
+| `d#n`                 | nth weekday `d` of the month; `day_of_week` only           | `day_of_week="mon#3"`   |
 
 When both `day_of_month` and `day_of_week` are restricted, a date matching
 either field is selected. Although the low-level parser currently recognizes
@@ -779,10 +775,10 @@ running job futures for that scheduled job.
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md#v052---2026-10-26) for the complete v0.5.2
-release notes.
+See [CHANGELOG.md](CHANGELOG.md#unreleased) for unreleased changes.
 
 Released:
+
 * v0.5.2, 26 Oct, 2026, Separate nominal schedule calculation from runtime execution and expand deterministic regression coverage.
 * v0.5.1, 23 Aug, 2026, Clarify scheduler architecture, add section about scheduler and direct constructors.
 * v0.5.0, 5 Aug, 2026, Marked the project as beta and added development and release version safeguards to CI.
